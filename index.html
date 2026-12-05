@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102d3d">
+    <title>WaterFlow | Water Supply Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-shell">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <a class="brand" href="#">
+                <span class="brand-mark">◉</span>
+                <span>
+                    <strong>WaterFlow</strong>
+                    <small>SUPPLY MANAGEMENT</small>
+                </span>
+            </a>
+
+            <div class="side-label">WORKSPACE</div>
+
+            <button class="nav-item active" id="dashboardNav">
+                <span>▦</span>
+                Dashboard
+            </button>
+
+            <button class="nav-item" id="connectionsNav">
+                <span>♧</span>
+                Connections
+                <span class="nav-count" id="navCount">0</span>
+            </button>
+
+            <div class="sidebar-bottom">
+
+                <div class="help-card">
+                    <div class="help-icon">💧</div>
+                    <strong>Keep water flowing</strong>
+                    <p>Manage consumer connections in one place.</p>
+                </div>
+
+                <div class="sidebar-foot">
+                    WATERFLOW <span>•</span> ADMIN CONSOLE
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="topbar">
+
+                <div class="mobile-brand">
+                    <span class="brand-mark">◉</span>
+                    <strong>WaterFlow</strong>
+                </div>
+
+                <div class="breadcrumb">
+                    Workspace
+                    <span>/</span>
+                    <strong>Overview</strong>
+                </div>
+
+                <div class="topbar-right">
+
+                    <span class="api-indicator">
+                        <i></i>
+                        <span id="apiStatus">Connecting to API</span>
+                    </span>
+
+                    <div class="avatar">A</div>
+
+                </div>
+
+            </header>
+
+            <!-- Page Heading -->
+            <section class="page-heading">
+
+                <div>
+                    <div class="eyebrow">WATER OPERATIONS</div>
+
+                    <h1>
+                        Connection overview<span>.</span>
+                    </h1>
+
+                    <p>
+                        Monitor and manage your water supply consumers.
+                    </p>
+                </div>
+
+                <button class="primary-btn" id="addConnectionBtn">
+                    <span>＋</span>
+                    Add connection
+                </button>
+
+            </section>
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <article class="stat-card stat-total">
+
+                    <div class="stat-top">
+                        <span>Total connections</span>
+                        <span class="stat-icon">♧</span>
+                    </div>
+
+                    <div class="stat-value" id="totalCount">—</div>
+
+                    <div class="stat-note">
+                        Registered consumers
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Active connections</span>
+                        <span class="stat-icon green">✓</span>
+                    </div>
+
+                    <div class="stat-value" id="activeCount">—</div>
+
+                    <div class="stat-note">
+                        <span class="status-dot"></span>
+                        Currently active
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Domestic</span>
+                        <span class="stat-icon blue">⌂</span>
+                    </div>
+
+                    <div class="stat-value" id="domesticCount">—</div>
+
+                    <div class="stat-note">
+                        Residential supply
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Commercial</span>
+                        <span class="stat-icon orange">▤</span>
+                    </div>
+
+                    <div class="stat-value" id="commercialCount">—</div>
+
+                    <div class="stat-note">
+                        Business supply
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- Connections Table -->
+            <section class="content-panel" id="connectionsSection">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h2>Water connections</h2>
+                        <p>All registered consumer records</p>
+                    </div>
+
+                    <button class="outline-btn" id="refreshBtn">
+                        ↻ <span>Refresh</span>
+                    </button>
+
+                </div>
+
+                <!-- Search and Filters -->
+                <div class="toolbar">
+
+                    <label class="search-box">
+                        <span>⌕</span>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search name, number, address or meter..."
+                            autocomplete="off"
+                        >
+                    </label>
+
+                    <select id="typeFilter" aria-label="Filter by connection type">
+                        <option value="">All connection types</option>
+                        <option value="Domestic">Domestic</option>
+                        <option value="Commercial">Commercial</option>
+                    </select>
+
+                    <select id="statusFilter" aria-label="Filter by connection status">
+                        <option value="">All statuses</option>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+
+                </div>
+
+                <!-- Table -->
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>CONSUMER</th>
+                                <th>CONNECTION NO.</th>
+                                <th>ADDRESS</th>
+                                <th>TYPE</th>
+                                <th>METER NO.</th>
+                                <th>MONTHLY USAGE</th>
+                                <th>STATUS</th>
+                                <th class="actions-heading">ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="connectionsTable">
+
+                            <tr>
+                                <td colspan="8" class="table-message">
+                                    Loading connection records...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="table-footer">
+
+                    <span id="resultCount">
+                        Loading records...
+                    </span>
+
+                    <span class="footer-caption">
+                        Data synced with your backend
+                    </span>
+
+                </div>
+
+            </section>
+
+            <!-- Footer -->
+            <footer class="page-footer">
+
+                WaterFlow
+                <span>•</span>
+                Water Supply Management System
+
+                <span class="footer-right">
+                    Designed for reliable service
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- Add / Edit Connection Modal -->
+    <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+
+        <section
+            class="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modalTitle"
+        >
+
+            <div class="modal-header">
+
+                <div>
+                    <div class="eyebrow">CONSUMER RECORD</div>
+                    <h2 id="modalTitle">Add connection</h2>
+                </div>
+
+                <button
+                    class="close-btn"
+                    id="closeModalBtn"
+                    aria-label="Close dialog"
+                >
+                    ×
+                </button>
+
+            </div>
+
+            <form id="connectionForm">
+
+                <input type="hidden" id="connectionId">
+
+                <div class="form-grid">
+
+                    <label>
+                        Consumer name <span>*</span>
+
+                        <input
+                            id="consumerName"
+                            name="consumerName"
+                            required
+                            maxlength="100"
+                            placeholder="e.g. Rahul Kumar"
+                        >
+                    </label>
+
+                    <label>
+                        Connection number <span>*</span>
+
+                        <input
+                            id="connectionNumber"
+                            name="connectionNumber"
+                            required
+                            maxlength="40"
+                            placeholder="e.g. WC1003"
+                        >
+                    </label>
+
+                    <label class="full-width">
+                        Address <span>*</span>
+
+                        <input
+                            id="address"
+                            name="address"
+                            required
+                            maxlength="200"
+                            placeholder="Street, town or area"
+                        >
+                    </label>
+
+                    <label>
+                        Connection type <span>*</span>
+
+                        <select
+                            id="connectionType"
+                            name="connectionType"
+                            required
+                        >
+                            <option value="Domestic">Domestic</option>
+                            <option value="Commercial">Commercial</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Meter number <span>*</span>
+
+                        <input
+                            id="meterNumber"
+                            name="meterNumber"
+                            required
+                            maxlength="40"
+                            placeholder="e.g. MTR1003"
+                        >
+                    </label>
+
+                    <label>
+                        Monthly consumption (units) <span>*</span>
+
+                        <input
+                            id="monthlyConsumption"
+                            name="monthlyConsumption"
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            required
+                            placeholder="0.00"
+                        >
+                    </label>
+
+                    <label>
+                        Connection status <span>*</span>
+
+                        <select
+                            id="connectionStatus"
+                            name="connectionStatus"
+                            required
+                        >
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </label>
+
+                </div>
+
+                <div
+                    class="form-error"
+                    id="formError"
+                    role="alert"
+                ></div>
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="outline-btn"
+                        id="cancelBtn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                        id="saveBtn"
+                    >
+                        Save connection
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </div>
+
+    <!-- Notification -->
+    <div class="toast" id="toast" role="status"></div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
