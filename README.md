@@ -17,3 +17,5 @@ PUT BY ID==>
 <img width="852" height="337" alt="Screenshot 2026-12-05 110824" src="https://github.com/user-attachments/assets/4c8fe7d1-c139-4ff8-b0e5-1bb69e345cbb" />
 DELETE BY ID==>
 <img width="941" height="296" alt="Screenshot 2026-12-05 111216" src="https://github.com/user-attachments/assets/ed62d4f1-8025-4831-a97a-e83e899c7f62" />
+DATABASE==>
+<img width="1837" height="666" alt="Screenshot 2026-12-05 115656" src="https://github.com/user-attachments/assets/5126bcab-1977-44da-80db-912b5b44e04b" />
